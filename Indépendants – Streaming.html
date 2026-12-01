@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indépendants – Streaming</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#141414;--panel:#1f1f1f;--card:#2a2a2a;--text:#f2f2f2;--muted:#9a9a9a;--accent:#e50914;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;min-height:100vh}
+.hide{display:none!important}
+.logo{color:var(--accent);font-weight:800;font-size:1.6rem;letter-spacing:-.5px}
+#auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px;background:radial-gradient(ellipse at top,#3a0a0d 0%,var(--bg) 60%)}
+#auth .logo{align-self:flex-start}
+.box{margin:auto;width:100%;max-width:400px;background:rgba(0,0,0,.75);padding:40px 36px;border-radius:6px}
+.box h1{margin:0 0 20px;font-size:1.8rem}
+input{width:100%;padding:14px;margin-bottom:14px;border:1px solid #444;border-radius:4px;background:#333;color:var(--text);font-size:1rem}
+input:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn{width:100%;padding:14px;border:0;border-radius:4px;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+.btn:hover{background:#f6121d}
+.link{background:none;border:0;color:var(--text);cursor:pointer;padding:0;font-size:.95rem;text-decoration:underline}
+.swap{margin-top:18px;color:var(--muted);font-size:.95rem}
+.err{color:#ff6b6b;min-height:1.2em;margin:0 0 10px;font-size:.9rem}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:14px 4%;background:linear-gradient(#000c,#0000)}
+nav .sp{flex:1}
+nav a{color:var(--muted);font-size:.9rem}
+.badge{background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:3px}
+nav .link{color:var(--muted)}
+.hero{margin:0 4% 30px;height:44vh;min-height:260px;border-radius:6px;background:var(--panel);border:1px dashed #444;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.hero h2{margin:0 0 6px;font-size:1.8rem}
+.hero p{margin:0;color:var(--muted);max-width:55ch}
+.row{margin:0 0 28px 4%}
+.row h3{margin:0 0 10px;font-size:1.15rem}
+.track{display:flex;gap:10px;overflow-x:auto;padding:0 4% 6px 0}
+.tile{flex:0 0 200px;aspect-ratio:16/9;border-radius:4px;background:var(--card);border:1px dashed #444;display:flex;align-items:center;justify-content:center;color:#555;font-size:.85rem}
+.tile.p{border:0;background-size:cover;background-position:center;align-items:flex-end;justify-content:flex-start;color:#fff;font-weight:700;padding:8px;text-shadow:0 1px 4px #000}
+button.badge{border:0;cursor:pointer}
+#ov{position:fixed;inset:0;z-index:20;background:#000b;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:5vh 16px}
+#ov .pn{background:var(--panel);width:100%;max-width:560px;border-radius:8px;padding:28px}
+.pn h2{margin:0 0 18px;font-size:1.4rem}
+.pn label{display:block;margin:10px 0 6px;color:var(--muted);font-size:.9rem}
+.pn textarea,.pn select{width:100%;padding:12px;border:1px solid #444;border-radius:4px;background:#333;color:var(--text);font-size:1rem;margin-bottom:6px;font-family:inherit}
+.menu{display:grid;gap:10px}
+.menu .btn,.sec{background:var(--card)}
+.sec{width:100%;padding:12px;border:0;border-radius:4px;color:var(--text);cursor:pointer;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips label{margin:0;display:flex;align-items:center;gap:6px;background:var(--card);padding:8px 12px;border-radius:20px;cursor:pointer;color:var(--text)}
+.chips input{width:auto;margin:0}
+.cat{background:var(--card);border-radius:6px;padding:14px;margin-bottom:12px}
+.cat input{margin-bottom:8px}
+.ok{color:#6fd98a;min-height:1.2em;font-size:.9rem}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin:6px 0}
+.back{margin-bottom:14px;color:var(--muted)}
+.rw{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.rw span{font-weight:500}
+.mini{width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .sec{width:auto;flex:1;padding:10px;background:#3a3a3a}
+.acts .sec.del{background:#7a1118}
+#sq{margin-bottom:16px}
+.logo,.hero h2,.row h3,.box h1,.nf h2,.pn h2{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.03em}
+.logo{font-size:2rem}.row h3{font-size:1.6rem}.hero h2{font-size:2.8rem}.box h1{font-size:2.4rem}.pn h2{font-size:1.8rem}
+.tile.p{font-size:0;cursor:pointer;transition:transform .2s}
+.tile.p:hover{transform:scale(1.07)}
+.nf{position:relative;width:100%;max-width:860px;background:#181818;border-radius:8px;overflow:hidden;box-shadow:0 20px 60px #000}
+.nf .media{position:relative;aspect-ratio:16/9;background:#000 center/cover}
+.nf .media video{width:100%;height:100%;display:block}
+.nf .fade{position:absolute;inset:0;background:linear-gradient(transparent 40%,#181818)}
+.nf .head{position:absolute;left:32px;right:32px;bottom:26px}
+.nf h2{margin:0 0 14px;font-size:3.4rem;line-height:1}
+.nf .play{background:#fff;color:#000;border:0;border-radius:4px;padding:10px 28px;font-weight:700;font-size:1.1rem;cursor:pointer}
+.nf .play:hover{background:#ddd}
+.nf .x{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:#181818;color:#fff;font-size:1.1rem;cursor:pointer}
+.nf .info{padding:20px 32px 32px;display:grid;gap:14px}
+.nf .meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--muted)}
+.nf .cls{border:1px solid #777;padding:2px 8px;color:#ddd;font-size:.9rem}
+.nf .pitch{margin:0;line-height:1.55;max-width:62ch;font-size:1.05rem}
+.nf .tg{color:var(--muted);font-size:.9rem}
+.nf .tg b{color:var(--text);font-weight:500}
+.tile.p{position:relative;overflow:hidden}
+.pb{position:absolute;left:0;right:0;bottom:0;height:4px;background:#555}.pb b{display:block;height:100%;background:var(--accent)}
+nav a{cursor:pointer}nav a:hover{color:var(--text)}
+.sbar{padding:10px 4% 20px}.sbar input{max-width:520px;font-size:1.1rem;margin:0}
+.sh{margin:6px 4% 12px;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.03em;font-size:1.6rem}
+.sg{display:flex;flex-wrap:wrap;gap:10px;padding:0 4%;margin-bottom:26px}
+.sm{margin:0 4%;color:var(--muted)}
+@media (max-width:600px){.nf h2{font-size:2.2rem}.nf .head{left:16px;bottom:14px}.nf .info{padding:16px}}
+@media (max-width:600px){.tile{flex-basis:150px}.box{padding:28px 20px}}
+</style>
+</head>
+<body>
+
+<section id="auth">
+  <div class="logo">INDÉPENDANTS</div>
+  <div class="box">
+    <h1 id="ttl">Créer un compte</h1>
+    <div id="f">
+      <input id="e" type="email" placeholder="Adresse e-mail" autocomplete="email">
+      <input id="p" type="password" placeholder="Mot de passe (6 caractères minimum)" autocomplete="current-password">
+      <p class="err" id="m"></p>
+      <button class="btn" id="go">Créer mon compte</button>
+    </div>
+    <p class="swap"><span id="q">Déjà inscrit ?</span> <button class="link" id="sw">Se connecter</button></p>
+  </div>
+</section>
+
+<section id="home" class="hide">
+  <nav>
+    <span class="logo">INDÉPENDANTS</span>
+    <a id="nhm">Accueil</a><a id="nsr">Recherche</a>
+    <span class="sp"></span>
+    <button class="badge hide" id="adm">ADMIN</button>
+    <span id="who" style="color:var(--muted);font-size:.85rem"></span>
+    <button class="link" id="out">Se déconnecter</button>
+  </nav>
+  <div id="srch" class="hide"><div class="sbar"><input id="sin" type="search" placeholder="Rechercher un film ou une série" autocomplete="off"></div><div id="sres"></div></div>
+  <div class="hero">
+    <h2>Aucune production pour le moment</h2>
+    <p>Les films, séries et courts-métrages indépendants apparaîtront ici dès qu’ils seront ajoutés.</p>
+  </div>
+  <div id="rows"></div>
+</section>
+
+<div id="ov" class="hide"></div>
+<script>
+// Démo : les comptes sont gardés dans le navigateur (localStorage).
+// Un vrai site a besoin d’un serveur pour vérifier les comptes en toute sécurité.
+const ADMIN={email:"thibaut.lefou8@gmail.com",hash:"2c0d415e9c61623ffd43bb8318bc5a6a28cd436798c285b575ef94e91199d7d8",role:"admin"};
+let mem=null;
+const load=()=>{try{const v=localStorage.getItem("users");if(v)return JSON.parse(v)}catch(e){}return mem||[]};
+const save=u=>{mem=u;try{localStorage.setItem("users",JSON.stringify(u))}catch(e){}};
+const getSess=()=>{try{return localStorage.getItem("session")}catch(e){return null}};
+const setSess=v=>{try{v?localStorage.setItem("session",v):localStorage.removeItem("session")}catch(e){}};
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+
+function users(){let u=load();if(!u.some(x=>x.email===ADMIN.email)){u.push(ADMIN);save(u)}return u}
+
+let mode="signup";
+const $=id=>document.getElementById(id);
+function setMode(m){mode=m;const s=m==="signup";$("ttl").textContent=s?"Créer un compte":"Se connecter";$("go").textContent=s?"Créer mon compte":"Se connecter";$("q").textContent=s?"Déjà inscrit ?":"Pas encore de compte ?";$("sw").textContent=s?"Se connecter":"Créer un compte";$("m").textContent=""}
+$("sw").onclick=()=>setMode(mode==="signup"?"login":"signup");
+
+$("go").onclick=async()=>{
+  const email=$("e").value.trim().toLowerCase(),pw=$("p").value;
+  if(!/^\S+@\S+\.\S+$/.test(email))return $("m").textContent="Entrez une adresse e-mail valide.";
+  if(pw.length<6)return $("m").textContent="Le mot de passe doit contenir au moins 6 caractères.";
+  const h=await sha(pw),u=users(),found=u.find(x=>x.email===email);
+  if(mode==="signup"){
+    if(found)return $("m").textContent="Cette adresse a déjà un compte. Connectez-vous.";
+    u.push({email,hash:h,role:"user"});save(u);setSess(email);show(email);
+  }else{
+    if(!found||found.hash!==h)return $("m").textContent="E-mail ou mot de passe incorrect.";
+    setSess(email);show(email);
+  }
+};
+$("p").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()});
+
+function show(email){
+  const u=users().find(x=>x.email===email);if(!u)return;
+  $("auth").classList.add("hide");$("home").classList.remove("hide");
+  $("who").textContent=email;$("adm").classList.toggle("hide",u.role!=="admin");
+  renderRows();
+}
+$("out").onclick=()=>{setSess(null);$("home").classList.add("hide");$("auth").classList.remove("hide");$("e").value=$("p").value="";setMode("login")};
+
+
+// ---- Données : catégories et projets ----
+const DEF=["Nouveautés","Films indépendants","Séries","Courts-métrages","Documentaires"].map((n,i)=>({id:"c"+i,name:n,tags:[]}));
+const store={};
+const lsGet=k=>{try{const v=localStorage.getItem(k);if(v)return JSON.parse(v)}catch(e){}return store[k]||null};
+const lsSet=(k,v)=>{store[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cats=lsGet("cats")||DEF,projects=lsGet("projects")||[];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const parseTags=s=>[...new Set(s.split(",").map(t=>t.trim().toLowerCase()).filter(Boolean))];
+// Règle : 3 tags en commun, ou 2 si la catégorie a 3 tags ou moins (jamais plus que ses propres tags).
+function matches(c,p){if(!c.tags.length)return false;const common=c.tags.filter(t=>p.tags.includes(t)).length;return common>=Math.min(c.tags.length<=3?2:3,c.tags.length)}
+function renderRows(){
+  $("rows").innerHTML="";
+  const prog=wtAll(),cont=projects.filter(p=>prog[p.id]).sort((a,b)=>prog[b.id].ts-prog[a.id].ts);
+  if(cont.length){
+    const r=document.createElement("div");r.className="row";
+    r.innerHTML="<h3>Reprenez votre Séance !</h3><div class='track'>"+cont.map(p=>"<div class='tile p' data-id='"+p.id+"' title='"+esc(p.name)+" · reprise à "+fmt(prog[p.id].t)+"' style='background-image:url("+p.thumb+")'><i class='pb'><b style='width:"+Math.round(prog[p.id].t/prog[p.id].d*100)+"%'></b></i></div>").join("")+"</div>";
+    $("rows").appendChild(r);
+  }
+  cats.forEach(c=>{
+    const list=projects.filter(p=>matches(c,p));
+    const tiles=list.map(p=>"<div class='tile p' data-id='"+p.id+"' title='"+esc(p.pitch)+"' style=\"background-image:url('"+p.thumb+"')\">"+"</div>").join("")+"<div class='tile'>Vide</div>".repeat(Math.max(0,8-list.length));
+    const r=document.createElement("div");r.className="row";
+    r.innerHTML="<h3>"+esc(c.name)+"</h3><div class='track'>"+tiles+"</div>";$("rows").appendChild(r);
+  });
+}
+
+// ---- Vidéos (stockées dans le navigateur) et lecteur ----
+const idb=new Promise(r=>{try{const q=indexedDB.open("films",1);q.onupgradeneeded=()=>q.result.createObjectStore("v");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const idbPut=(k,b)=>idb.then(d=>d&&d.transaction("v","readwrite").objectStore("v").put(b,k));
+const idbDel=k=>idb.then(d=>d&&d.transaction("v","readwrite").objectStore("v").delete(k));
+const idbGet=k=>idb.then(d=>new Promise(r=>{if(!d)return r(null);const q=d.transaction("v").objectStore("v").get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}));
+$("rows").onclick=e=>{
+  const t=e.target.closest(".tile.p");if(!t)return;
+  const p=projects.find(x=>x.id===t.dataset.id);if(!p)return;
+  const ic=p.icons.map(n=>{const f=ICONS.find(i=>i[0]===n);return (f?f[1]+" ":"")+esc(n)}).join(" &nbsp; ");
+  ov.innerHTML="<div class='nf'><button class='x' id='nx' aria-label='Fermer'>✕</button><div class='media' id='nm' style='background-image:url("+p.thumb+")'><div class='fade'></div><div class='head'><h2>"+esc(p.name)+"</h2><button class='play' id='np'>▶ "+(wt(p.id)?"Reprendre à "+fmt(wt(p.id).t):"Lecture")+"</button></div></div><div class='info'><div class='meta'><span class='cls'>"+esc(p.classification)+"</span>"+(ic?"<span>"+ic+"</span>":"")+"</div><p class='pitch'>"+esc(p.pitch)+"</p>"+(p.tags.length?"<div class='tg'><b>Tags :</b> "+esc(p.tags.join(", "))+"</div>":"")+"<p class='ok' id='ne' style='color:#ff6b6b'></p></div></div>";
+  ov.classList.remove("hide");
+  let url="";
+  idbGet("t"+p.id).then(d=>{const m=document.getElementById("nm");if(d&&m&&!m.querySelector("video"))m.style.backgroundImage="url("+d+")"});
+  const stop=()=>{const v=ov.querySelector("video");if(v){v.pause();if(v.duration)wtSet(p.id,v.currentTime,v.duration)}if(url)URL.revokeObjectURL(url);close();renderRows()};
+  $("nx").onclick=stop;ov.onclick=e2=>{if(e2.target===ov)stop()};
+  $("np").onclick=async()=>{const b=await idbGet(p.id);if(!b){$("ne").textContent="Vidéo introuvable dans ce navigateur.";return}url=URL.createObjectURL(b);$("nm").style.backgroundImage="none";$("nm").innerHTML="<video src='"+url+"' controls autoplay playsinline></video>";try{const v=$("nm").querySelector("video");track(v,p);if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitRequestFullscreen)v.webkitRequestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}catch(err){}};
+};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const x=document.getElementById("nx");x&&ov.contains(x)?x.click():close()}});
+const _old=async e=>{
+  const t=e.target.closest(".tile.p");if(!t)return;
+  const p=projects.find(x=>x.id===t.dataset.id);if(!p)return;
+  const b=await idbGet(p.id),url=b?URL.createObjectURL(b):"";
+  open("<h2>"+esc(p.name)+"</h2>"+(url?"<video class='thumb' style='background:#000' src='"+url+"' controls autoplay></video>":"<p class='ok' style='color:#ff6b6b'>Vidéo introuvable dans ce navigateur.</p>")+"<p>"+esc(p.pitch)+"</p><p class='ok' style='color:var(--muted)'>"+esc(p.classification)+(p.icons.length?" · "+esc(p.icons.join(", ")):"")+"</p><button class='link' id='cl'>Fermer</button>");
+  $("cl").onclick=()=>{const v=ov.querySelector("video");if(v)v.pause();close()};
+};
+
+// ---- Reprise de lecture (watchtime, par compte) ----
+const wtKey=()=>"wt:"+(getSess()||"");
+const wtAll=()=>lsGet(wtKey())||{};
+const wt=id=>wtAll()[id];
+function wtSet(id,t,d){const a=wtAll();if(!d)return;if(t>d-10)delete a[id];else if(t>=5)a[id]={t,d,ts:Date.now()};else return;lsSet(wtKey(),a)}
+const fmt=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(r).padStart(2,"0")};
+function track(v,p){
+  const saved=wt(p.id);let last=0;
+  v.addEventListener("loadedmetadata",()=>{if(saved&&saved.t<v.duration-10)v.currentTime=saved.t});
+  const save=()=>{if(v.duration)wtSet(p.id,v.currentTime,v.duration)};
+  v.addEventListener("timeupdate",()=>{const n=Date.now();if(n-last>3000){last=n;save()}});
+  v.addEventListener("pause",save);
+  v.addEventListener("ended",()=>{wtSet(p.id,v.duration,v.duration);renderRows()});
+}
+
+// ---- Recherche ----
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const tileHTML=p=>"<div class='tile p' data-id='"+p.id+"' title='"+esc(p.name)+"' style='background-image:url("+p.thumb+")'></div>";
+function doSearch(){
+  const q=norm($("sin").value.trim()),out=$("sres");
+  if(!q){out.innerHTML="<p class='sm'>Tape le nom d’un film pour le trouver, avec les titres qui lui ressemblent.</p>";return}
+  const hit=projects.filter(p=>norm(p.name).includes(q));
+  if(!hit.length){out.innerHTML="<p class='sm'>Aucun titre ne correspond à « "+esc($("sin").value.trim())+" ».</p>";return}
+  const tags=new Set(hit.flatMap(p=>p.tags));
+  const sim=projects.filter(p=>!hit.includes(p)).map(p=>({p,n:p.tags.filter(t=>tags.has(t)).length})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).map(x=>x.p);
+  out.innerHTML="<div class='sh'>Résultats</div><div class='sg'>"+hit.map(tileHTML).join("")+"</div>"+(sim.length?"<div class='sh'>Titres similaires</div><div class='sg'>"+sim.map(tileHTML).join("")+"</div>":"");
+}
+function view(v){
+  const s=v==="s";
+  $("srch").classList.toggle("hide",!s);document.querySelector(".hero").classList.toggle("hide",s);$("rows").classList.toggle("hide",s);
+  if(s){doSearch();$("sin").focus()}
+}
+$("nsr").onclick=()=>view("s");$("nhm").onclick=()=>view("h");$("sin").oninput=doSearch;$("sres").onclick=$("rows").onclick;
+
+// ---- Espace admin ----
+const ov=$("ov");
+$("adm").onclick=()=>menu();
+const open=h=>{ov.innerHTML="<div class='pn'>"+h+"</div>";ov.classList.remove("hide")};
+const close=()=>ov.classList.add("hide");
+const backBtn='<button class="link back" id="bk">← Retour</button>';
+function menu(){
+  open('<h2>Espace administrateur</h2><div class="menu"><button class="btn" id="m1">Ajouter des catégories</button><button class="btn" id="m2">Modifier les catégories</button><button class="btn" id="m3">Ajouter un projet</button><button class="btn" id="m4">Modifier un projet</button></div><p style="margin-top:18px"><button class="link" id="cl">Fermer</button></p>');
+  $("m1").onclick=addCat;$("m2").onclick=editCats;$("m3").onclick=projType;$("m4").onclick=manage;$("cl").onclick=close;
+}
+function addCat(){
+  open(backBtn+'<h2>Ajouter une catégorie</h2><label>Nom</label><input id="n"><label>Tags (séparés par des virgules)</label><input id="t" placeholder="sf, espace, futur"><p class="ok" id="ok"></p><button class="btn" id="sv">Ajouter la catégorie</button>');
+  $("bk").onclick=menu;
+  $("sv").onclick=()=>{const n=$("n").value.trim();if(!n)return;cats.push({id:"c"+Date.now(),name:n,tags:parseTags($("t").value)});lsSet("cats",cats);renderRows();$("n").value=$("t").value="";$("ok").textContent="Catégorie ajoutée."};
+}
+function editCats(){
+  open(backBtn+'<h2>Modifier les catégories</h2><div id="cl3">'+cats.map(c=>'<div class="cat" data-c="'+c.id+'"><label>Nom</label><div class="rw"><input data-n="'+c.id+'" value="'+esc(c.name)+'"><button class="sec del" data-d="'+c.id+'" style="width:auto;flex:none;padding:12px 16px;background:#7a1118">Supprimer</button></div><label>Tags (séparés par des virgules)</label><input data-t="'+c.id+'" value="'+esc(c.tags.join(", "))+'"></div>').join("")+'</div><p class="ok" id="ok"></p><button class="btn" id="sv">Enregistrer les modifications</button>');
+  $("bk").onclick=menu;
+  $("cl3").onclick=e=>{
+    const b=e.target.closest("button");if(!b)return;const row=b.closest(".cat");
+    if(b.dataset.d){
+      const c=cats.find(x=>x.id===b.dataset.d);
+      [...row.children].forEach(x=>x.classList.add("hide"));
+      const box=document.createElement("div");
+      box.innerHTML='<p style="margin:0 0 12px">Voulez-vous vraiment supprimer la catégorie « '+esc(c.name)+' » ? Les projets ne sont pas supprimés, mais ils quittent cette catégorie.</p><div class="acts"><button class="sec del" data-y="'+c.id+'">Oui, supprimer</button><button class="sec" data-n="1">Annuler</button></div>';
+      row.appendChild(box);
+    }else if(b.dataset.y){
+      cats=cats.filter(x=>x.id!==b.dataset.y);lsSet("cats",cats);renderRows();row.remove();$("ok").textContent="Catégorie supprimée.";
+    }else if(b.dataset.n){
+      row.lastElementChild.remove();[...row.children].forEach(x=>x.classList.remove("hide"));
+    }
+  };
+  $("sv").onclick=()=>{cats.forEach(c=>{const n=ov.querySelector("[data-n='"+c.id+"']").value.trim();if(n)c.name=n;c.tags=parseTags(ov.querySelector("[data-t='"+c.id+"']").value)});lsSet("cats",cats);renderRows();$("ok").textContent="Modifications enregistrées."};
+}
+function projType(){
+  open(backBtn+'<h2>Ajouter un projet</h2><div class="menu"><button class="btn" id="s1">Simple</button><button class="btn" id="s2">Série</button></div><p class="ok" id="ok" style="color:var(--muted)"></p>');
+  $("bk").onclick=menu;$("s1").onclick=()=>projForm();$("s2").onclick=()=>{$("ok").textContent="Le formulaire Série sera ajouté à la prochaine étape."};
+}
+const ICONS=[["Violence","🥊"],["Drogue","💊"],["Sexe","🔞"],["Langage grossier","🤬"],["Peur","😱"],["Discrimination","🚫"]];
+function manage(){
+  open(backBtn+'<h2>Modifier un projet</h2><input id="sq" type="search" placeholder="Rechercher un projet par son nom"><div id="pl"></div>');
+  $("bk").onclick=menu;
+  const draw=()=>{
+    const q=$("sq").value.trim().toLowerCase(),l=projects.filter(p=>p.name.toLowerCase().includes(q));
+    $("pl").innerHTML=l.length?l.map(p=>'<div class="cat prow"><div class="rw"><img class="mini" src="'+p.thumb+'"><span>'+esc(p.name)+'</span></div><div class="acts"><button class="sec" data-e="'+p.id+'">Modifier ce projet</button><button class="sec del" data-d="'+p.id+'">Supprimer ce projet</button></div></div>').join(""):'<p class="ok" style="color:var(--muted)">'+(projects.length?"Aucun projet ne porte ce nom.":"Aucun projet pour le moment.")+'</p>';
+  };
+  $("sq").oninput=draw;draw();
+  $("pl").onclick=e=>{
+    const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+    if(d.e)projForm(projects.find(x=>x.id===d.e));
+    else if(d.d){const p=projects.find(x=>x.id===d.d);b.closest(".prow").innerHTML='<p style="margin:0 0 12px">Voulez-vous vraiment supprimer « '+esc(p.name)+' » ? Cette action est définitive.</p><div class="acts"><button class="sec del" data-y="'+p.id+'">Oui, supprimer</button><button class="sec" data-n="1">Annuler</button></div>'}
+    else if(d.y){projects=projects.filter(x=>x.id!==d.y);lsSet("projects",projects);idbDel(d.y);idbDel("t"+d.y);renderRows();draw()}
+    else if(d.n)draw();
+  };
+}
+function projForm(p){
+  const E=!!p;
+  open(backBtn+'<h2>'+(E?'Modifier le projet':'Nouveau projet simple')+'</h2><label>Nom du projet</label><input id="n" value="'+(E?esc(p.name):'')+'"><label>Pitch</label><textarea id="pi" rows="3">'+(E?esc(p.pitch):'')+'</textarea><label>Classification</label><select id="cl2"><option>Tous publics</option><option>-10</option><option>-12</option><option>-16</option><option>-18</option></select><label>Pictogrammes de classification</label><div class="chips">'+ICONS.map(i=>'<label><input type="checkbox" value="'+i[0]+'"'+(E&&p.icons.includes(i[0])?' checked':'')+'>'+i[1]+' '+i[0]+'</label>').join("")+'</div><label>Miniature'+(E?' (laisse vide pour garder l’actuelle)':'')+'</label><input id="th" type="file" accept="image/*"><img class="thumb'+(E?'':' hide')+'" id="pv"'+(E?' src="'+p.thumb+'"':'')+'><label>Fichier vidéo (.mp4)'+(E?' (laisse vide pour garder l’actuelle)':'')+'</label><input id="vd" type="file" accept="video/mp4,video/*"><label>Tags (séparés par des virgules)</label><input id="t" placeholder="sf, thriller, espace" value="'+(E?esc(p.tags.join(", ")):'')+'"><p class="ok" id="ok"></p><button class="btn" id="sv">'+(E?'Enregistrer les modifications':'Ajouter le projet')+'</button>');
+  if(E)$("cl2").value=p.classification;
+  $("bk").onclick=E?manage:projType;let thumb="",big="";
+  $("th").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const sc=(W,H,q)=>{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;x.imageSmoothingQuality="high";x.drawImage(im,(W-w)/2,(H-h)/2,w,h);return c.toDataURL("image/jpeg",q)};thumb=sc(960,540,.82);big=sc(1920,1080,.9);$("pv").src=thumb;$("pv").classList.remove("hide")};im.src=URL.createObjectURL(f)};
+  $("sv").onclick=()=>{
+    const n=$("n").value.trim(),vf=$("vd").files[0];
+    if(!n||(!E&&(!thumb||!vf))){$("ok").style.color="#ff6b6b";$("ok").textContent="Le nom, la miniature et la vidéo sont obligatoires.";return}
+    const data={name:n,pitch:$("pi").value.trim(),classification:$("cl2").value,icons:[...ov.querySelectorAll(".chips input:checked")].map(i=>i.value),tags:parseTags($("t").value)};
+    $("ok").style.color="#6fd98a";
+    if(E){
+      const q=projects.find(x=>x.id===p.id);if(!q)return;
+      Object.assign(q,data);if(thumb){q.thumb=thumb;idbPut("t"+q.id,big)}if(vf)idbPut(q.id,vf);
+      lsSet("projects",projects);renderRows();$("ok").textContent="Projet modifié. Il est reclassé selon ses nouveaux tags.";
+    }else{
+      const pid="p"+Date.now();idbPut(pid,vf);idbPut("t"+pid,big);
+      projects.push(Object.assign({id:pid,type:"simple",thumb},data));lsSet("projects",projects);renderRows();
+      const dest=cats.filter(c=>matches(c,projects[projects.length-1])).map(c=>c.name);
+      $("ok").textContent=dest.length?"Projet ajouté et classé dans : "+dest.join(", ")+".":"Projet ajouté, mais aucune catégorie n’a assez de tags en commun. Modifie ses tags ou ceux des catégories.";
+    }
+  };
+}
+
+users();
+const s=getSess();if(s)show(s);
+</script>
+</body>
+</html>
